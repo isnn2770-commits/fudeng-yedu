@@ -1,0 +1,32 @@
+/* A continuous engraved river crossing the atlas */
+#atlas{background:radial-gradient(ellipse 50% 13% at 80% 87%,#52696914,transparent),radial-gradient(ellipse 42% 14% at 6% 86%,#94643a12,transparent),linear-gradient(var(--dusk),#211a14 28%,#201912 48%,#171918 73%,var(--river) 99%)}
+#atlas:after{
+ background:url(assets/ui/river-route.svg) center/100% 100% no-repeat,radial-gradient(ellipse at 4% 36%,#ad692519,transparent 42%),radial-gradient(ellipse at 96% 75%,#627b7a22,transparent 32%);
+ opacity:.69;mask-image:linear-gradient(transparent 5%,#000 27%,#000 61%,transparent 94%)
+}
+#atlas{overflow:clip;--passage:clamp(165px,19svh,205px);padding-bottom:var(--passage)}
+#atlas .atlas-passage{
+ display:grid;place-items:center;isolation:isolate;pointer-events:none;
+ position:absolute;inset:auto 0 0;height:var(--passage);transform:translateY(clamp(14px,2svh,24px));
+ font:400 clamp(15px,1.06vw,19px)/1.6 var(--serif);letter-spacing:.22em;color:#b39669;
+}
+.atlas-passage::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(180deg,#492f1b55,#0e1d2090),url(assets/scenes/waste.webp) right 54%/135% auto no-repeat;
+ mask-image:linear-gradient(transparent,#000 46%,#000 56%,transparent);
+ opacity:.32
+}
+.atlas-passage span{display:flex;align-items:center;gap:1.2em;text-shadow:0 1px 5px #0b0e0d}
+.atlas-passage span::before,.atlas-passage span::after{
+ content:"";width:clamp(28px,8vw,132px);height:1px;background:linear-gradient(90deg,transparent,#b390598a)
+}
+.atlas-passage span::after{transform:scaleX(-1)}
+@media(max-width:900px){
+ #atlas{--passage:clamp(92px,12svh,124px)} #atlas .atlas-passage{font-size:14px;letter-spacing:.14em}
+}
+@media(max-width:600px){
+ #atlas{--passage:clamp(76px,10svh,98px)} #atlas .atlas-passage{font-size:13px}
+}
+#atlas .map-layout{margin-bottom:0}
+@media(max-width:760px){#atlas:after{opacity:.32;background-size:108% 100%}}
+

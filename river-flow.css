@@ -1,0 +1,50 @@
+/* Shared ink ground. Only background layers fade at chapter boundaries. */
+#top{--ink-bed:#121414;--dusk:#171412;--river:#101616;--fade:clamp(105px,21svh,275px);background:var(--dusk)}
+#awakening:after,#atlas:before,#atlas:after,#ties:before,#individual .people-shade{
+ mask-image:linear-gradient(transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)
+}
+#awakening{background:transparent}
+#atlas{background:linear-gradient(var(--dusk),#1a1613 24%,var(--ink-bed) 78%,var(--river))}
+#atlas:before{mask-image:linear-gradient(transparent,#000 var(--fade),#000 30%,transparent 68%)}
+#people,#people .crossing,#individual{background:var(--river)}
+#people .crossing{background:linear-gradient(var(--river),#131513 20%,#101716 70%,var(--river))}
+#people .cross-art:before{background:linear-gradient(#131513,transparent 13%,transparent 76%,#101716)}
+#people .cross-art img{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 13%,#000 78%,transparent);mask-composite:intersect}
+#people .kinship:before{opacity:.8}
+#people #individual .people-backdrop{mask-image:linear-gradient(transparent,#000 23%,#000 69%,transparent)}
+#individual{isolation:isolate}
+#individual:after,#exchange:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--shore,url(assets/scenes/market.webp)) center 66% /cover;filter:blur(9px) saturate(.48) brightness(.49);opacity:.4;clip-path:inset(0)}
+#top:has([data-owner="dreamer"].visible-scene){--shore:url(assets/scenes/well.webp)}
+#top:has([data-owner="scavenger"].visible-scene){--shore:url(assets/scenes/waste.webp)}
+#top:has([data-owner="wanderer"].visible-scene){--shore:url(assets/scenes/tree.webp)}
+#individual:after{top:auto;height:calc(2 * var(--fade));mask-image:linear-gradient(transparent,#000 77%,transparent)}
+#exchange{isolation:isolate;background-color:var(--river);background-image:linear-gradient(var(--river),#101616b0 20%,#10161666 55%,transparent 92%),url(assets/ui/remnant.png);background-size:100% 100%,100% 100%}
+#exchange:before{height:calc(2 * var(--fade));mask-image:linear-gradient(transparent,#000 20%,transparent 94%)}
+#top #exchange{overflow:visible}
+#exchange:after{content:"";position:absolute;pointer-events:none;z-index:-1;left:0;right:0;top:calc(-1 * var(--fade));height:calc(2 * var(--fade));background:radial-gradient(ellipse 52% 40% at 100% 42%,#64767726,transparent),radial-gradient(ellipse 47% 35% at 8% 58%,#ac86541a,transparent),linear-gradient(transparent,var(--river) 50%,transparent)}
+@media(max-width:760px){#exchange{background-size:100% 100%,auto 80%;background-position:center,24% bottom;background-image:linear-gradient(var(--river) 20%,#10161699 43%,transparent 97%),url(assets/ui/remnant.png)}}
+#awakening:before{mask-image:linear-gradient(transparent 6%,#000 26%,#000 78%,transparent)}
+#atlas{padding-bottom:clamp(12px,2svh,30px)}
+#exchange:after{
+ background:radial-gradient(ellipse 48% 45% at 98% 40%,#4e636440,transparent),radial-gradient(ellipse 50% 42% at 5% 57%,#b1885626,transparent),linear-gradient(#101616ce,#101616a6),var(--shore,url(assets/scenes/market.webp)) center 72% /cover;
+ mask-image:linear-gradient(transparent,#000 46%,transparent);filter:blur(5px) saturate(.68);clip-path:inset(0);opacity:.68
+}
+#exchange:before,#individual:after{display:none}
+#exchange{background-position:center,center 3svh}
+@media(max-width:760px){
+ #exchange{background-size:100% 100%,auto 62%;background-position:center,18% calc(100% + 1svh);background-image:linear-gradient(var(--river) 40%,#10161699 57%,transparent 92%),url(assets/ui/remnant.png)}
+}
+/* Feather the two painted props separately, leaving the chapter title on clean ink. */
+#atlas:before{
+ height:65vw;
+ background-size:100% auto;
+ mask-image:radial-gradient(ellipse 23% 26% at 8% 24%,#000 15%,#000a 45%,transparent 78%), radial-gradient(ellipse 21% 29% at 96% 61%,#000 12%,#0009 45%,transparent 80%);
+}
+#atlas .map-frame{border:0;background:none;box-shadow:none}
+#atlas .map-frame:before,#atlas .map-frame:after{content:none}
+#atlas .map-frame>img{
+ mask-image:linear-gradient(90deg,transparent,#0009 1.6%,#000 4%,#000 96%,#0009 98.4%,transparent),linear-gradient(transparent,#0009 2.4%,#000 6%,#000 94%,#0009 97.6%,transparent);
+ mask-composite:intersect;
+}
+@media(max-width:700px){#atlas:before{height:110vw;background-size:175% auto;background-position:left top}}
+@media(max-width:700px){#atlas:before{background-position:-11vw top;opacity:.32}}
